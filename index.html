@@ -747,6 +747,35 @@ body.pplay .homeLayout{height:calc(100vh - 240px)}
 .dfb .dg i{background:var(--dc)}
 .dfrow{justify-content:space-between}
 .p-tv span{text-transform:uppercase}
+
+/* Recap 2026 right-edge button on Home */
+.recap-edge{display:none;position:fixed;right:0;top:50%;transform:translate(10px,-50%);z-index:25;
+  --bd:var(--yl);--fill:#181207;text-decoration:none;color:var(--yl);
+  white-space:nowrap;padding:11px 28px 11px 18px;
+  font:700 14px Rajdhani,sans-serif;letter-spacing:.26em;text-transform:uppercase;
+  border-left:2px solid var(--yl);border-top:2px solid var(--yl);border-bottom:2px solid var(--yl);
+  background:linear-gradient(90deg,rgba(244,230,58,.18),rgba(11,4,7,.94) 45%,rgba(70,227,234,.14));
+  box-shadow:-6px 0 24px rgba(244,230,58,.28),inset 0 0 14px rgba(244,230,58,.14);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s,color .2s,border-color .2s}
+.recap-edge b{display:inline-block;width:7px;height:7px;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:8px}
+.recap-edge em{font-style:normal;color:var(--cy);margin-left:8px;letter-spacing:.12em}
+.recap-edge:hover{transform:translate(0,-50%);color:#fff;border-color:var(--cy);
+  background:linear-gradient(90deg,rgba(70,227,234,.14),rgba(10,20,24,.96) 50%,rgba(244,230,58,.12));
+  box-shadow:-6px 0 16px rgba(70,227,234,.22),inset 0 0 10px rgba(70,227,234,.1)}
+body.home .recap-edge{display:flex;align-items:center;gap:6px}
+body.home.pan .recap-edge{display:none}
+/* mobile: the button sits inline between the top bar and the menu cards */
+.recap-inline{display:none}
+@media(max-width:760px){
+  body.home .recap-edge{display:none}
+  .recap-inline{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 14px;padding:9px 14px;
+    text-decoration:none;color:var(--yl);white-space:nowrap;font:700 13px Rajdhani,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+    border:2px solid var(--yl);background:linear-gradient(90deg,rgba(244,230,58,.18),rgba(11,4,7,.94) 50%,rgba(70,227,234,.14));
+    box-shadow:0 0 14px rgba(244,230,58,.2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .recap-inline b{display:inline-block;width:7px;height:7px;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:6px}
+  .recap-inline em{font-style:normal;color:var(--cy);margin-left:6px}
+}
+
 </style>
 </head>
 <body>
@@ -767,6 +796,7 @@ body.pplay .homeLayout{height:calc(100vh - 240px)}
   <section class="view on" id="view-home">
     <div class="homeLayout" id="homeLayout">
     <div class="stage">
+      <a class="recap-inline" href="recap/2026.html" title="Checkpoint 2026 Recap"><b></b>RECAP 2026<em>↗</em></a>
       <div class="sec"><h1>Main Menu</h1><span>// SELECT A SECTION</span></div>
       <div class="cards">
         <a class="cut card open hero bgi" href="#tier" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_games.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_games.png')"><div class="top"><span class="key">01</span><span class="chip c">OPEN</span></div><div class="big">TIER</div><div><h2>Games Tier List</h2><p>My Gaming History, ranked</p><div class="bar"></div></div></a>
@@ -892,6 +922,7 @@ body.pplay .homeLayout{height:calc(100vh - 240px)}
     <div class="wv-foot"><a class="cut btn wv-back" href="#home"><span>← HOME</span></a><div class="wv-dots" id="wvDots"></div><span class="wv-count" id="wvCount">01 / 06</span></div>
   </section>
 </main></div>
+<a class="recap-edge" id="recapEdgeBtn" href="recap/2026.html" title="Checkpoint 2026 Recap"><b></b>RECAP 2026<em>↗</em></a>
 <aside class="cut" id="panel" aria-label="Game details"><div class="pin" id="pin"></div></aside>
 <div class="cut" id="pp">
   <div class="pp-cover" id="ppCover"></div>

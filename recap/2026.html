@@ -264,14 +264,13 @@ p{margin:0;max-width:30em;color:var(--cy)}
 .tg .rk{font-size:11px;z-index:2}
 .tg.hl .av{background:var(--cy);color:var(--bg)}.tg.hl .rk{background:var(--bg);color:var(--cy)}
 .trk{
-  position:relative;width:56px;height:56px;border:1px solid var(--cy);background:rgba(var(--pan2),.65);
+  position:relative;width:min(100%,336px);height:56px;border:0;background:none;
   overflow:hidden;display:flex;align-items:center;padding:0 10px;
 }
 .tg .bar{
   position:absolute;left:0;top:0;bottom:0;height:100%;
   background:var(--cy);opacity:.85;transform-origin:left;transform:scaleX(0);
 }
-.tg.hl .trk{border-color:var(--ink)}
 .tg .t{
   position:relative;z-index:2;width:100%;
   color:var(--ink);font-weight:800;font-size:.72em;line-height:1.15;
@@ -282,7 +281,8 @@ p{margin:0;max-width:30em;color:var(--cy)}
 .s.act .tg .bar{animation:xb .9s cubic-bezier(.2,.8,.2,1) .7s both}@keyframes xb{from{transform:scaleX(0)}to{transform:scaleX(1)}}.s.out .tg .bar{transform:none}
 @media(max-width:760px){
 .tg{grid-template-columns:44px minmax(0,1fr);gap:9px}
-.tg .av,.trk{width:44px;height:44px;font-size:16px}
+.tg .av{width:44px;height:44px;font-size:16px}
+.trk{width:min(100%,264px);height:44px}
 .tg .rk{font-size:8px}
 .trk{padding:0 6px}.tg .t{font-size:.58em}
 }
@@ -320,9 +320,25 @@ html:has(body.all){background:#08090f}
 @media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fcol{padding:.55em;gap:.35em;border-top-width:4px}.fcol dl{gap:.3em}.fn{height:26px}.fin .sh{margin-bottom:.6em;gap:.5em}.fin .sh h2{font-size:5.4vw}.fin .badge{font-size:9px}
  .fcol.st{grid-column:span 2}.fcol.st dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sh{gap:.5em}.sh h2{white-space:nowrap;font-size:5.8vw}.nav{gap:5px}.nav>button{width:30px}.dots{gap:8px}.gn{letter-spacing:0}}
+
+/* Main Menu: same look as prev/next, language and sound buttons */
+.back-home-btn{position:fixed;left:max(14px,2vw);top:calc(10px + env(safe-area-inset-top,0px));z-index:9999;display:inline-flex;align-items:center;gap:.6em;
+  height:28px;padding:0 .9em 0 .7em;text-decoration:none;
+  font:800 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cy);background:rgba(var(--bgr),.7);border:1px solid var(--cy);
+  transition:border-color .6s,background .2s,color .2s}
+.back-home-btn svg{width:12px;height:12px;fill:none;stroke:var(--cy);stroke-width:2;flex:none;transition:stroke .2s}
+.back-home-btn:hover{background:var(--cy);color:var(--bg)}
+.back-home-btn:hover svg{stroke:var(--bg)}
+.back-home-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){.back-home-btn{top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:761px){.back-home-btn{top:calc(12px + env(safe-area-inset-top,0px));height:42px;padding:0 1.3em 0 1em;font-size:13px}.back-home-btn svg{width:16px;height:16px}}
+
 </style>
 </head>
 <body class="dc">
+<a class="back-home-btn" href="../index.html" aria-label="Back to main page"><svg viewBox="0 0 12 12"><path d="M8 1L3 6l5 5"/></svg>MAIN MENU</a>
+
 <div class="bg"><div class="gx gd"><div class="glow"></div></div><div class="gx gs"><div class="glow"></div></div><div class="gx gt"><div class="glow"></div></div><div class="gx gy"><div class="glow"></div></div><div class="gx gb"><div class="glow"></div></div><div class="gx ga"><div class="glow"></div></div><canvas id="bgc"></canvas><div class="vg"></div></div>
 <div class="lang" id="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
 <div class="mus" id="mus"><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Volume"><button id="mb" aria-label="Music"><svg viewBox="0 0 16 16"><path d="M1 6h3l4-3.5v11L4 10H1z"/><path class="w" d="M10.5 5.5l1.5 2.5-1.5 2.5M12.5 3.5l2.5 4.5-2.5 4.5"/><path class="xb" d="M2 14L14 2"/><path class="x" d="M2 14L14 2"/></svg></button></div>
