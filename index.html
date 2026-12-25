@@ -786,7 +786,6 @@ body.home.pan .recap-edge{display:none}
     <a class="tab" href="#tier" data-r="tier">Games Tier List</a>
     <a class="tab" href="#female" data-r="female">Female Characters</a>
     <a class="tab" href="#firearms" data-r="firearms">Firearms</a>
-    <span class="tab locked">KSA<small>LOCKED</small></span>
     <a class="tab" href="#watch" data-r="watch">Watch List</a>
   <span class="key">E</span></nav>
   <div class="mbar"><a class="m-home" href="#home">HOME</a><div class="m-dots" id="mDots"></div><div class="m-menu"><button class="m-title" id="mTitleBtn" type="button" aria-haspopup="true"><span id="mTitle">Home</span><i>▾</i></button><div class="m-list" id="mList" hidden></div></div></div>
@@ -800,7 +799,7 @@ body.home.pan .recap-edge{display:none}
       <div class="sec"><h1>Main Menu</h1><span>// SELECT A SECTION</span></div>
       <div class="cards">
         <a class="cut card open hero bgi" href="#tier" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_games.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_games.png')"><div class="top"><span class="key">01</span><span class="chip c">OPEN</span></div><div class="big">TIER</div><div><h2>Games Tier List</h2><p>My Gaming History, ranked</p><div class="bar"></div></div></a>
-        <a class="cut card open bgi" href="#female" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_characters.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_characters.png')"><div class="top"><span class="key">02</span><span class="chip c">OPEN</span></div><div class="big">FEM</div><div><h2>Female Characters</h2><p>Portrait tier list</p><div class="bar"></div></div></a><a class="cut card open bgi" href="#firearms" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_firearms.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_firearms.png')"><div class="top"><span class="key">03</span><span class="chip c">OPEN</span></div><div class="big">ARM</div><div><h2>Firearms</h2><p>Weapon tier list</p><div class="bar"></div></div></a><div class="cut card locked"><div class="top"><span class="key">04</span><span class="chip r">LOCKED</span></div><div class="big">KSA</div><div><h2>KSA</h2><p>Coming soon</p><div class="bar"></div></div></div><a class="cut card open bgi" href="#watch" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_watch.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_watch.png')"><div class="top"><span class="key">05</span><span class="chip c">OPEN</span></div><div class="big">TV</div><div><h2>Watch List</h2><p>Movies, TV shows, anime</p><div class="bar"></div></div></a>
+        <a class="cut card open bgi" href="#female" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_characters.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_characters.png')"><div class="top"><span class="key">02</span><span class="chip c">OPEN</span></div><div class="big">FEM</div><div><h2>Female Characters</h2><p>Portrait tier list</p><div class="bar"></div></div></a><a class="cut card open bgi" href="#firearms" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_firearms.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_firearms.png')"><div class="top"><span class="key">03</span><span class="chip c">OPEN</span></div><div class="big">ARM</div><div><h2>Firearms</h2><p>Weapon tier list</p><div class="bar"></div></div></a><a class="cut card open" href="devdiary/devdiary.html"><div class="top"><span class="key">04</span><span class="chip c">OPEN</span></div><div class="big">DEV</div><div><h2>Dev Diary</h2><p>Development logs &amp; updates</p><div class="bar"></div></div></a><a class="cut card open bgi" href="#watch" style="--img1:url('https://warranty-v2.github.io/assets/icons/main_menu_watch.png');--img2:url('https://raw.githubusercontent.com/warranty-v2/warranty-v2.github.io/main/assets/icons/main_menu_watch.png')"><div class="top"><span class="key">05</span><span class="chip c">OPEN</span></div><div class="big">TV</div><div><h2>Watch List</h2><p>Movies, TV shows, anime</p><div class="bar"></div></div></a>
       </div>
       <div class="cdots" id="cDots"></div>
       <div class="avwrap" id="avWrap">
@@ -2491,14 +2490,14 @@ function showSub(k){
 }
 document.querySelectorAll(".sub[data-s]").forEach(b=>b.addEventListener("click",()=>showSub(b.dataset.s)));
 (function(){ // drop-down with all tabs (right side of the mobile top bar)
-  const items=[["Home","#home"],["Games Tier List","#tier"],["Female Characters","#female"],["Firearms","#firearms"],["KSA",""],["Watch List","#watch"]];
+  const items=[["Home","#home"],["Games Tier List","#tier"],["Female Characters","#female"],["Firearms","#firearms"],["Watch List","#watch"]];
   const btn=document.getElementById("mTitleBtn"),list=document.getElementById("mList");
   list.innerHTML=items.map(x=>x[1]?`<a href="${x[1]}" data-h="${x[1]}">${x[0]}</a>`:`<span class="lk">${x[0]}<small>LOCKED</small></span>`).join("");
   btn.addEventListener("click",e=>{e.stopPropagation();list.hidden=!list.hidden;btn.classList.toggle("open",!list.hidden)});
   document.addEventListener("click",e=>{if(!e.target.closest(".m-menu")){list.hidden=true;btn.classList.remove("open")}});
 })();
 (function(){ // page squares in the mobile top bar (one per section; locked sections are dim)
-  const secs=[["Games Tier List","#tier"],["Female Characters","#female"],["Firearms","#firearms"],["KSA",""],["Watch List","#watch"]];
+  const secs=[["Games Tier List","#tier"],["Female Characters","#female"],["Firearms","#firearms"],["Watch List","#watch"]];
   const d=document.getElementById("mDots");
   d.innerHTML=secs.map(x=>`<i class="${x[1]?"ok":""}" data-h="${x[1]}" title="${x[0]}${x[1]?"":" (locked)"}"></i>`).join("");
   d.addEventListener("click",e=>{const i=e.target.closest("i");if(i&&i.dataset.h)location.hash=i.dataset.h});
@@ -3211,7 +3210,7 @@ function route(){
   document.getElementById("mTitle").textContent={home:"Home",tier:"Games Tier List",female:"Female Characters",firearms:"Firearms",watch:"Watch List",worldview:"Worldview"}[cur];
   document.querySelectorAll("#mList a").forEach(a=>a.classList.toggle("cur",a.dataset.h==="#"+cur));
   document.getElementById("mList").hidden=true;document.getElementById("mTitleBtn").classList.remove("open");
-  const di={tier:0,female:1,firearms:2,watch:4}[cur];
+  const di={tier:0,female:1,firearms:2,watch:3}[cur];
   document.querySelectorAll("#mDots i").forEach((d,k)=>d.classList.toggle("on",k===di));
   document.querySelectorAll(".tab[data-r]").forEach(t=>t.classList.toggle("active",t.dataset.r===cur));
   if(cur!=="home"&&window.__collapseHub)window.__collapseHub();   // the About Me panel is closed when leaving the main page
