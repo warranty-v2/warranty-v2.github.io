@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вступительный</title>
-<meta name="dd:title" content="Вступительный"><meta name="dd:date" content="2026-12-25T16:07"><meta name="dd:summary" content="Микро-лонгрид по решению создать игру"><meta name="dd:cover" content="https://github.com/warranty-v2/warranty-v2.github.io/blob/main/devdiary/media/p1_01.jpg"><meta name="dd:tags" content="">
+<meta name="dd:title" content="Вступительный"><meta name="dd:date" content="2026-12-25T16:07"><meta name="dd:summary" content="Микро-лонгрид по решению создать игру"><meta name="dd:cover" content="media/2026-12-25-1607/12-p1_01.jpg"><meta name="dd:tags" content="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='4,4 50,4 60,14 60,60 14,60 4,50' fill='%230b0407' stroke='%23ff4a3f' stroke-width='4'/%3E%3Cpolyline points='15,19 23,45 32,28 41,45 49,19' fill='none' stroke='%2346e3ea' stroke-width='5' stroke-linejoin='miter'/%3E%3Crect x='46' y='48' width='8' height='8' fill='%23f4e63a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
 <style>:root{--bg:#0b0407;--red:#ff4a3f;--rd:#c8352f;--rf:#3a0f14;--pf:#13060a;--cy:#46e3ea;--yl:#f4e63a;--txt:#f1d9d6;--b:2px;--k:10px;
@@ -92,7 +92,7 @@ body::before{left:8px}body::after{right:8px;transform:scaleX(-1)}
 <hr>
 <h3>Че будет в игре?</h3>
 <p>По большей части планирую дефолтный экспириенс прожожект зомбоида но в нативном 3D виде.<br>Хочу продвинуть систему <b>строительства</b> и с процедурную <b>генерацию</b> именно <b>мира</b>, без предзаготовленной карты с одинаковыми улицами всегда.</p>
-<figure class="cut"><img src="https://github.com/warranty-v2/warranty-v2.github.io/blob/main/devdiary/media/p1_01.jpg" alt="" loading="lazy"></figure>
+<figure class="cut"><img src="media/2026-12-25-1607/12-p1_01.jpg" alt="" loading="lazy"></figure>
 </article></main><div id="lb" hidden><img alt=""></div>
 <script>const lb=document.getElementById("lb");document.querySelectorAll("figure img:not(.em)").forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.hidden=false});lb.onclick=()=>lb.hidden=true;addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});
 const pd=n=>String(n).padStart(2,"0");document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".car-t"),n=t.children.length,d=[...c.querySelectorAll(".car-d button")],ct=c.querySelector(".car-c");const cur=()=>Math.round(t.scrollLeft/t.clientWidth);const go=k=>t.scrollTo({left:(k<0?n-1:k>=n?0:k)*t.clientWidth,behavior:"smooth"});const up=()=>{const k=cur();d.forEach((x,j)=>x.classList.toggle("on",j===k));if(ct)ct.textContent=pd(k+1)+" / "+pd(n)};t.addEventListener("scroll",up);addEventListener("resize",up);d.forEach((x,j)=>x.onclick=()=>go(j));const p=c.querySelector(".car-b.p"),q=c.querySelector(".car-b.n");if(p)p.onclick=()=>go(cur()-1);if(q)q.onclick=()=>go(cur()+1);t.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}});up()});
