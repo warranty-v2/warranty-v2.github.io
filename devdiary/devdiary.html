@@ -7,7 +7,7 @@
  --Pi:polygon(0 0,calc(100% - var(--k) + 1px) 0,100% calc(var(--k) - 1px),100% 100%,calc(var(--k) - 1px) 100%,0 calc(100% - var(--k) + 1px))}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
-body{min-height:100vh;color:var(--txt);font-family:Rajdhani,"Segoe UI",sans-serif;font-weight:600;
+body{min-height:100vh;display:flex;flex-direction:column;color:var(--txt);font-family:Rajdhani,"Segoe UI",sans-serif;font-weight:600;
  background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,60,50,.22),transparent 65%),radial-gradient(ellipse at 50% 120%,rgba(70,227,234,.07),transparent 60%),
  linear-gradient(rgba(255,74,63,.045) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,74,63,.045) 1px,transparent 1px) 0 0/36px 36px,var(--bg)}
 body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:10px;pointer-events:none;z-index:2;
@@ -59,7 +59,7 @@ body::before{left:8px}body::after{right:8px;transform:scaleX(-1)}
 .sec{display:flex;align-items:center;gap:14px;margin:0 0 14px;color:var(--cy);border-bottom:2px solid rgba(70,227,234,.55);padding-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags b{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--txt);padding:1px 8px;border:2px solid #5c1c20;background:#1a0a0e}
 @media(max-width:760px){.topbar{grid-template-columns:1fr auto;padding:10px 18px 0}.brand{display:none}}
-main{padding:30px 0 40px}.sec{margin:0 40px 6px}.sec h1{font-size:22px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}.sec span{margin-left:auto;color:var(--rd);font-size:13px;letter-spacing:.25em}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 0 40px}.sec{margin:0 40px 6px}.sec h1{font-size:22px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}.sec span{margin-left:auto;color:var(--rd);font-size:13px;letter-spacing:.25em}
 .rail{overflow-x:auto;overflow-y:hidden;padding:26px 40px 30px;scrollbar-width:none;cursor:grab}.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing}.rail.drag a{pointer-events:none}
 .track{display:flex;gap:18px;width:max-content;align-items:stretch}.track::after{content:"";flex:none;width:calc(100vw - 420px)}
 .post{flex:none;width:min(78vw,340px);min-height:460px;--k:18px;--ov:linear-gradient(180deg,rgba(11,4,7,.9) 0%,rgba(11,4,7,.35) 38%,rgba(11,4,7,.94) 100%);
@@ -71,10 +71,10 @@ main{padding:30px 0 40px}.sec{margin:0 40px 6px}.sec h1{font-size:22px;font-weig
 .ctl{display:flex;align-items:center;gap:14px;margin:0 40px}.prog{flex:1;height:4px;background:#2a0f13}.prog i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 10px var(--cy)}
 .ctl .btn{margin:0;cursor:pointer;border:0}.msg{padding:80px 40px;font-size:22px;letter-spacing:.2em;color:var(--rd)}
 </style></head><body>
-<header class="topbar"><div class="brand"><b></b>NET//ARCHIVE</div><nav class="tabs"><a class="cut btn back" href="../index.html" style="--bd:var(--red);--fill:var(--pf)">◄ Main Menu</a></nav><div class="status"><span class="chip c" id="st">LOADING…</span></div></header>
+<header class="topbar"><div class="brand"><b></b>NET//ARCHIVE</div><nav class="tabs"><a class="cut btn back" href="../index.html" style="--bd:var(--red);--fill:var(--pf)"><span>◄ Main Menu</span></a></nav><div class="status"><span class="chip c" id="st">LOADING…</span></div></header>
 <main><div class="sec"><h1>Dev Diary</h1><span>// SCROLL, DRAG OR USE ◄ ► FOR OLDER POSTS</span></div>
 <div class="rail" id="rail"><div class="track" id="track"></div></div>
-<div class="ctl"><button class="cut btn" id="pv" type="button">◄</button><div class="prog"><i id="pg"></i></div><button class="cut btn" id="nx" type="button">►</button></div></main>
+<div class="ctl"><div class="prog"><i id="pg"></i></div></div></main>
 <script>
 /* posts are listed from posts/index.json; files that are in the repo folder but missing from the json are discovered through the GitHub API.
    Set repo ("owner/name") only if auto-detection from the github.io address is wrong. */
@@ -98,7 +98,7 @@ rail.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))retur
 let d=null;rail.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0)d={x:e.clientX,l:rail.scrollLeft,m:false}});
 addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.m&&Math.abs(dx)>5){d.m=true;rail.classList.add("drag")}if(d.m)rail.scrollLeft=d.l-dx});
 addEventListener("pointerup",()=>{d=null;setTimeout(()=>rail.classList.remove("drag"),0)});
-const step=k=>rail.scrollBy({left:k*360,behavior:"smooth"});$("#pv").onclick=()=>step(-1);$("#nx").onclick=()=>step(1);
+const step=k=>rail.scrollBy({left:k*360,behavior:"smooth"});
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==="ArrowRight"||e.code==="KeyD")step(1);if(e.code==="ArrowLeft"||e.code==="KeyA")step(-1)});
 async function meta(f){const k="dd.m."+f;try{const c=localStorage.getItem(k);if(c)return JSON.parse(c)}catch(e){}
   try{const r=await fetch(CFG.dir+f);if(!r.ok)return null;const x=new DOMParser().parseFromString(await r.text(),"text/html"),m=n=>(x.querySelector('meta[name="dd:'+n+'"]')||{}).content||"";
