@@ -1,30 +1,10 @@
 [
   {
-    "file": "2026-12-25-1519-123222222222222.html",
-    "title": "123222222222222",
-    "date": "2026-12-25T15:19",
-    "summary": "123222222222222222222",
-    "cover": "",
-    "tags": [
-      "123 / 444 / 7"
-    ]
-  },
-  {
-    "file": "2026-12-25-1519-123.html",
-    "title": "123",
-    "date": "2026-12-25T15:19",
-    "summary": "123",
-    "cover": "",
+    "file": "2026-12-25-1607.html",
+    "title": "Вступительный",
+    "date": "2026-12-25T16:07",
+    "summary": "Микро-лонгрид по решению создать игру",
+    "cover": "https://github.com/warranty-v2/warranty-v2.github.io/blob/main/devdiary/media/p1_01.jpg",
     "tags": []
-  },
-  {
-    "file": "2026-12-25-1221-test.html",
-    "title": "test",
-    "date": "2026-12-25T12:21",
-    "summary": "dfgdfgdfgdf",
-    "cover": "",
-    "tags": [
-      "dfgfdg / dfgfg / dfgdfgdf / dfgdfg / dff / dfg / fff"
-    ]
   }
 ]
