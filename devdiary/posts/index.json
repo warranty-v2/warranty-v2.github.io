@@ -1,5 +1,20 @@
 [
   {
+    "file": "2026-12-27-1838-city-logic-roads.html",
+    "title": "City Logic + Roads",
+    "date": "2026-12-27T18:38",
+    "summary": "",
+    "cover": "media/2026-12-27-1838-city-logic-roads/04-01-222.jpg",
+    "tags": [
+      "v0.0.13"
+    ],
+    "title_ru": "Логика городов + дороги",
+    "summary_ru": "",
+    "tags_ru": [
+      "v0.0.13"
+    ]
+  },
+  {
     "file": "2026-12-25-1818.html",
     "title": "Работа над генерацией",
     "date": "2026-12-25T18:18",
