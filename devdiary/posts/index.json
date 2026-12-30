@@ -1,5 +1,20 @@
 [
   {
+    "file": "2026-12-30-1331-generation-logic.html",
+    "title": "Generation Logic",
+    "date": "2026-12-30T13:31",
+    "summary": "",
+    "cover": "media/2026-12-30-1331-generation-logic/03-a-pr2.jpg",
+    "tags": [
+      "v0.0.21"
+    ],
+    "title_ru": "Логика генерации",
+    "summary_ru": "",
+    "tags_ru": [
+      "v0.0.21"
+    ]
+  },
+  {
     "file": "2026-12-27-1838-city-logic-roads.html",
     "title": "City Logic + Roads",
     "date": "2026-12-27T18:38",
