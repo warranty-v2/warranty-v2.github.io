@@ -6,8 +6,8 @@
  --P:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,var(--k) 100%,0 calc(100% - var(--k)));
  --Pi:polygon(0 0,calc(100% - var(--k) + 1px) 0,100% calc(var(--k) - 1px),100% 100%,calc(var(--k) - 1px) 100%,0 calc(100% - var(--k) + 1px))}
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg)}
-body{min-height:100vh;display:flex;flex-direction:column;color:var(--txt);font-family:Rajdhani,"Segoe UI",sans-serif;font-weight:600;
+html{background:var(--bg);overflow:hidden}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;color:var(--txt);font-family:Rajdhani,"Segoe UI",sans-serif;font-weight:600;
  background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,60,50,.22),transparent 65%),radial-gradient(ellipse at 50% 120%,rgba(70,227,234,.07),transparent 60%),
  linear-gradient(rgba(255,74,63,.045) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,74,63,.045) 1px,transparent 1px) 0 0/36px 36px,var(--bg)}
 body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:10px;pointer-events:none;z-index:2;
@@ -59,10 +59,10 @@ body::before{left:8px}body::after{right:8px;transform:scaleX(-1)}
 .sec{display:flex;align-items:center;gap:14px;margin:0 0 14px;color:var(--cy);border-bottom:2px solid rgba(70,227,234,.55);padding-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags b{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--txt);padding:1px 8px;border:2px solid #5c1c20;background:#1a0a0e}
 @media(max-width:760px){.topbar{grid-template-columns:1fr auto;padding:10px 18px 0}.brand{display:none}}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 0 40px}.sec{margin:0 40px 6px}.sec h1{font-size:22px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}.sec span{margin-left:auto;color:var(--rd);font-size:13px;letter-spacing:.25em}
-.rail{overflow-x:auto;overflow-y:hidden;padding:26px 40px 30px;scrollbar-width:none;cursor:grab}.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing}.rail.drag a{pointer-events:none}
-.track{display:flex;gap:18px;width:max-content;align-items:stretch}.track::after{content:"";flex:none;width:calc(100vw - 420px)}
-.post{flex:none;width:min(78vw,340px);min-height:460px;--k:18px;--ov:linear-gradient(180deg,rgba(11,4,7,.9) 0%,rgba(11,4,7,.35) 38%,rgba(11,4,7,.94) 100%);
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:16px 0 12px}.sec{margin:0 40px 6px}.sec h1{font-size:22px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}.sec span{margin-left:auto;color:var(--rd);font-size:13px;letter-spacing:.25em}
+.rail{position:relative;flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;padding:20px 40px 18px;scrollbar-width:none;cursor:grab}.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing}.rail.drag a{pointer-events:none}
+.track{display:flex;flex:none;gap:18px;width:max-content;align-items:stretch}.track::after{content:"";flex:none;width:calc(100vw - 420px)}
+.post{flex:none;width:min(78vw,340px);min-height:240px;max-height:500px;--k:18px;--ov:linear-gradient(180deg,rgba(11,4,7,.9) 0%,rgba(11,4,7,.35) 38%,rgba(11,4,7,.94) 100%);
  transform:perspective(1100px) rotateY(calc(var(--t,0)*-32deg + var(--l,0)*32deg)) scale(calc(1 - var(--t,0)*.1 - var(--l,0)*.1));opacity:calc(1 - var(--t,0)*.55 - var(--l,0)*.35);animation:in .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*90ms) backwards;will-change:transform}
 .post::before{background-color:var(--fill);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),var(--ov),linear-gradient(135deg,rgba(255,74,63,.22),rgba(70,227,234,.14)),var(--img,none);background-size:auto,auto,auto,cover;background-position:0 0,0 0,0 0,center;background-repeat:repeat,no-repeat,no-repeat,no-repeat}
 .post.open:hover{transform:perspective(1100px) rotateY(calc(var(--t,0)*-32deg + var(--l,0)*32deg)) scale(calc(1 - var(--t,0)*.1 - var(--l,0)*.1));translate:0 -6px}
@@ -70,11 +70,50 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30
 @keyframes in{from{translate:75vw 0;opacity:0}}
 .ctl{display:flex;align-items:center;gap:14px;margin:0 40px}.prog{flex:1;height:4px;background:#2a0f13}.prog i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 10px var(--cy)}
 .ctl .btn{margin:0;cursor:pointer;border:0}.msg{padding:80px 40px;font-size:22px;letter-spacing:.2em;color:var(--rd)}
+.road{position:relative;isolation:isolate;margin:auto 40px 0;padding-top:16px}
+.rbg{position:absolute;left:20%;top:0%;z-index:-1;transform:translate(-50%,-100%);font-size:clamp(64px,9vw,124px);font-weight:700;line-height:1;letter-spacing:.10em;white-space:nowrap;color:rgba(216, 50, 41, 0.05);-webkit-text-stroke:1px rgba(255,74,63,.2);pointer-events:none;user-select:none}
+.rcap{position:absolute;right:0;top:0;font-size:12px;letter-spacing:.25em;color:var(--rd)}
+.rw{position:relative}
+.bx{position:relative;background:var(--bd);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.bx::before{content:"";position:absolute;inset:2px;background:var(--fill);clip-path:polygon(0 0,calc(100% - var(--c) + 1px) 0,100% calc(var(--c) - 1px),100% 100%,calc(var(--c) - 1px) 100%,0 calc(100% - var(--c) + 1px))}
+.bx>*{position:relative;z-index:1}
+.rst{display:flex;overflow-x:auto;padding:2px 0;scrollbar-width:none}.rst::-webkit-scrollbar{display:none}
+.stg{flex:1 0 128px;min-width:128px;background:none;border:0;color:var(--txt);font:inherit;text-align:left;cursor:pointer;padding:0 10px 2px 0}
+.ind{display:flex;flex-wrap:wrap;gap:4px;min-height:9px;margin-bottom:6px}
+.sq{width:9px;height:9px;background:var(--red)}
+.sq.done{background:var(--cy);box-shadow:0 0 6px rgba(70,227,234,.6)}.sq.progress{background:var(--yl);box-shadow:0 0 6px rgba(244,230,58,.5)}
+.stg .ln{position:relative;display:flex;align-items:center;height:32px;margin-right:-10px}
+.stg .ln::before{content:"";position:absolute;left:0;right:0;height:2px;background:#4a1a1f}
+.stg.past .ln::before{background:var(--cy);box-shadow:0 0 8px rgba(70,227,234,.5)}
+.vr{--c:7px;--bd:var(--rd);--fill:var(--pf);height:32px;padding:0 12px;display:inline-flex;align-items:center}
+.vr b{font-size:17px;font-weight:700;letter-spacing:.1em;color:var(--txt)}
+.stg.past .vr{--bd:var(--cy)}.stg.past .vr b{color:var(--cy)}
+.stg.cur .vr{--bd:var(--yl)}.stg.cur .vr b{color:var(--yl)}
+.stg.sel .vr{--fill:#2a1118}
+.stg.pin .vr b::after{content:" ◆";font-size:11px;color:var(--cy)}
+.stg .n{margin-top:6px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#fff;line-height:1.1;padding-bottom:2px;border-bottom:2px solid transparent;display:inline-block}
+.stg.sel .n{color:var(--cy);border-color:var(--cy)}
+.stg .pc{min-height:18px;font-size:14px;letter-spacing:.1em;color:var(--cy)}.pc em{font-style:normal;color:var(--yl)}
+.pop{position:absolute;bottom:calc(100% + 10px);left:0;z-index:15;width:min(460px,100%);max-height:calc(100dvh - 220px);overflow-y:auto;--bd:var(--cy);--fill:#0a1418;padding:12px 12px 10px;animation:pu .16s ease-out}
+.pop[hidden]{display:none}
+@keyframes pu{from{opacity:0;translate:0 10px}}
+.rh{display:flex;justify-content:space-between;gap:12px;padding:0 8px 6px;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.rh span{font-size:13px;letter-spacing:.2em;color:var(--rd);align-self:center;white-space:nowrap}
+.ms{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:4px 8px;margin-top:3px}
+.ms.progress{background:linear-gradient(90deg,rgba(244,230,58,.18) calc(var(--p) - 2px),rgba(244,230,58,.55) calc(var(--p) - 2px),rgba(244,230,58,.55) var(--p),transparent var(--p))}
+.bdg{--c:6px;--bd:var(--rd);--fill:#1a0a0e;width:40px;height:20px;display:grid;place-items:center}
+.bdg b{display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1;color:var(--yl)}
+.bdg svg{display:block;color:var(--cy)}
+.ms.done .bdg{--bd:var(--cy);--fill:#0c2326}.ms.progress .bdg{--bd:var(--yl);--fill:#1f1b08}
+.mt{font-size:12px;color:#fff;letter-spacing:.03em;line-height:1.2}.ms.todo .mt{color:var(--txt);opacity:.6}
+@media(max-width:760px){.road{margin:auto 18px 0}.rcap{display:none}}
 </style></head><body>
 <header class="topbar"><div class="brand"><b></b>NET//ARCHIVE</div><nav class="tabs"><a class="cut btn back" href="../index.html" style="--bd:var(--red);--fill:var(--pf)"><span>◄ Main Menu</span></a></nav><div class="status"><span class="chip c" id="st">LOADING…</span></div></header>
 <main><div class="sec"><h1>Dev Diary</h1><span>// SCROLL, DRAG OR USE ◄ ► FOR OLDER POSTS</span></div>
 <div class="rail" id="rail"><div class="track" id="track"></div></div>
-<div class="ctl"><div class="prog"><i id="pg"></i></div></div></main>
+<div class="ctl"><div class="prog"><i id="pg"></i></div></div>
+<section class="road"><div class="rbg">ROADMAP</div><span class="rcap" id="rs">// LOADING…</span>
+<div class="rw"><div class="cut pop" id="rp" hidden></div><div class="rst" id="rst"></div></div></section></main>
 <script>
 /* posts are listed from posts/index.json; files that are in the repo folder but missing from the json are discovered through the GitHub API.
    Set repo ("owner/name") only if auto-detection from the github.io address is wrong. */
@@ -91,7 +130,7 @@ function render(){
   track.innerHTML=posts.length?posts.map((p,i)=>`<a class="cut card open post${i?"":" new"}" href="${esc(CFG.dir+p.file)}" style="--i:${i};${p.cover?`--img:url('${esc(abs(p.cover)).replace(/'/g,"%27")}')`:""}"><div class="top"><span class="key">${String(posts.length-i).padStart(2,"0")}</span><span class="chip c">${i?esc(fmt(p.date)):"NEW"}</span></div>${p.cover?"<div></div>":'<div class="big">LOG</div>'}<div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><div class="tags">${(p.tags||[]).map(t=>`<b>${esc(t)}</b>`).join("")}</div><div class="bar"></div></div></a>`).join(""):'<div class="msg">NO POSTS YET</div>';
   fx();
 }
-function fx(){const w=innerWidth;track.querySelectorAll(".post").forEach(c=>{const r=c.getBoundingClientRect(),e=Math.max(0,Math.min(1,(r.left-(w-r.width*1.15))/(r.width*1.15))),l=Math.max(0,Math.min(1,-r.left/r.width));c.style.setProperty("--t",e.toFixed(3));c.style.setProperty("--l",l.toFixed(3))});
+function fx(){const w=innerWidth,rl=rail.getBoundingClientRect().left;track.querySelectorAll(".post").forEach(c=>{const r={left:rl+c.offsetLeft-rail.scrollLeft,width:c.offsetWidth},e=Math.max(0,Math.min(1,(r.left-(w-r.width*1.15))/(r.width*1.15))),l=Math.max(0,Math.min(1,-r.left/r.width));c.style.setProperty("--t",e.toFixed(3));c.style.setProperty("--l",l.toFixed(3))});
   const m=rail.scrollWidth-rail.clientWidth;$("#pg").style.width=(m>0?rail.scrollLeft/m*100:0)+"%"}
 let raf=0;rail.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fx)});addEventListener("resize",fx);
 rail.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();rail.scrollLeft+=e.deltaY*(e.deltaMode===1?32:1)},{passive:false});
@@ -117,5 +156,44 @@ async function load(){
   try{const ex=await discover(new Set(base.map(p=>p.file)));if(ex.length){posts=base.concat(ex);render()}}catch(e){}
   $("#st").textContent=posts.length+" POSTS";
 }
-load();setInterval(load,120000); // new posts appear without reloading the page
+/* ROADMAP: data comes from roadmap.json (same folder as this file). Edit the json any time; the page re-reads it every 2 minutes. */
+const RM_PATH="roadmap.json";let road=null,rsig="",pinV=null,hovV=null,tm=0;
+const stS=m=>{const s=String(m.status||"").toLowerCase();return /^(done|complete|completed|ok)$/.test(s)?"done":/prog|wip/.test(s)?"progress":"todo"};
+const mp=m=>{const s=stS(m);return s==="done"?100:s==="progress"?Math.max(0,Math.min(100,Math.round(+m.progress||0))):0};
+const sp=s=>{const m=s.milestones||[];return m.length?Math.round(m.reduce((a,x)=>a+mp(x),0)/m.length):null};
+const stages=()=>Array.isArray(road&&road.stages)?road.stages:[];
+function drawRoad(){
+  const st=stages();
+  if(!st.length){$("#rs").textContent="// EMPTY";$("#rst").innerHTML="";showPop();return}
+  let ci=st.findIndex(s=>s.version===road.current);if(ci<0)ci=0;
+  if(!st.some(s=>s.version===pinV))pinV=null;if(!st.some(s=>s.version===hovV))hovV=null;
+  $("#rs").textContent="// "+st.length+" STAGES · HOVER TO PREVIEW · CLICK TO PIN";
+  $("#rst").innerHTML=st.map((s,i)=>{const p=sp(s);return `<button type="button" class="stg${i<ci?" past":""}${i===ci?" cur":""}" data-v="${esc(s.version)}"><div class="ind">${(s.milestones||[]).map(m=>`<i class="sq ${stS(m)}"></i>`).join("")}</div><div class="ln"><span class="bx vr"><b>${esc(s.version)}</b></span></div><div class="n">${esc(s.name)}</div><div class="pc">${i===ci?"<em>CURRENT</em>":""}${p==null?"":(i===ci?" · ":"")+p+"%"}</div></button>`}).join("");
+  $("#rst").querySelectorAll(".stg").forEach(b=>{
+    b.addEventListener("mouseenter",()=>{clearTimeout(tm);hovV=b.dataset.v;showPop()});
+    b.addEventListener("mouseleave",leavePop);
+    b.addEventListener("click",()=>{pinV=pinV===b.dataset.v?null:b.dataset.v;showPop()});
+  });
+  showPop();
+}
+function leavePop(){clearTimeout(tm);tm=setTimeout(()=>{hovV=null;showPop()},150)}
+const CHK='<svg viewBox="0 0 16 12" width="14" height="10"><polyline points="2,6 6,10 14,2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="miter"/></svg>';
+function showPop(){
+  const pop=$("#rp"),v=hovV||pinV,st=stages(),s=st.find(x=>x.version===v);
+  document.querySelectorAll(".stg").forEach(b=>{b.classList.toggle("sel",b.dataset.v===v);b.classList.toggle("pin",b.dataset.v===pinV)});
+  if(!s){pop.hidden=true;return}
+  const ms=s.milestones||[],dn=ms.filter(m=>stS(m)==="done").length;
+  pop.innerHTML=`<div class="rh"><b>${esc(s.name)} · ${esc(s.version)}</b><span>${ms.length?dn+"/"+ms.length+" DONE":"NO MILESTONES YET"}</span></div>`+ms.map(m=>{const k=stS(m),p=mp(m);return `<div class="ms ${k}" style="--p:${p}%"><i class="bx bdg"><b>${k==="done"?CHK:k==="progress"?p+"%":""}</b></i><span class="mt">${esc(m.title)}</span></div>`}).join("");
+  pop.hidden=false;
+  const b=[...document.querySelectorAll(".stg")].find(x=>x.dataset.v===v),wr=$(".rw").getBoundingClientRect();
+  if(b){const r=b.querySelector(".vr").getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(0,Math.min(r.left+r.width/2-wr.left-w/2,wr.width-w))+"px"}
+}
+$("#rp").addEventListener("mouseenter",()=>clearTimeout(tm));$("#rp").addEventListener("mouseleave",leavePop);
+addEventListener("resize",()=>{if(!$("#rp").hidden)showPop()});
+async function loadRoad(){
+  try{const r=await fetch(RM_PATH,{cache:"no-cache"});if(!r.ok)throw 0;const t=await r.text();if(t===rsig)return;road=JSON.parse(t);rsig=t;drawRoad()}
+  catch(e){if(!road){$("#rs").textContent="// ERROR";$("#rst").innerHTML='<div class="msg" style="padding:20px 0;font-size:18px">ROADMAP.JSON NOT LOADED</div>';$("#rp").innerHTML=""}}
+}
+addEventListener("load",fx);
+load();loadRoad();setInterval(()=>{load();loadRoad()},120000); // new posts appear without reloading the page
 </script></body></html>
