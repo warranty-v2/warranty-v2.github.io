@@ -13,7 +13,14 @@
         { "title": "Генерация структур в мире", "status": "todo" }
       ]
     },
-    { "version": "v0.2", "name": "Hyper Mega Alpha", "milestones": [] },
+    { "version": "v0.2",
+	  "name": "Hyper Mega Alpha", 
+	  "milestones": [
+		{ "title": "Базовый транспорт с рабочей физикой", "status": "todo" },
+		{ "title": "Базовый NPC с рабочей логигов движения", "status": "todo" },
+		{ "title": "Генеративный конструктор зданий", "status": "todo" }
+	  ] 
+	},
     { "version": "v0.3", "name": "Mega Alpha", "milestones": [] },
     { "version": "v0.4", "name": "Alpha", "milestones": [] },
     { "version": "v0.5", "name": "Beta", "milestones": [] },
