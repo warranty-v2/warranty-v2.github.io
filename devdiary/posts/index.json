@@ -1,5 +1,20 @@
 [
   {
+    "file": "2027-01-01-2108-upd.html",
+    "title": "UPD:",
+    "date": "2027-01-01T21:08",
+    "summary": "A quick roundup of the latest notable changes to the project:",
+    "cover": "media/2027-01-01-2108-upd/cover-pr9.jpg",
+    "tags": [
+      "v0.0.27"
+    ],
+    "title_ru": "UPD:",
+    "summary_ru": "Подборочка последних заметных изменений проекта",
+    "tags_ru": [
+      "v0.0.27"
+    ]
+  },
+  {
     "file": "2026-12-30-1331-generation-logic.html",
     "title": "Generation Logic",
     "date": "2026-12-30T13:31",
