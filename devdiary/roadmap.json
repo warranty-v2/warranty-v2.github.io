@@ -6,18 +6,18 @@
       "version": "v0.1",
       "name": "Ultra Hyper Mega Alpha",
       "milestones": [
-        { "title": "Рабочая синхронизация 2+ клиента", "status": "done" },
+        { "title": "Рабочая синхронизация 2+ клиента с сервером", "status": "done" },
         { "title": "Адекватная оптимизация выгрузка/загрузка данных сейва", "status": "done" },
-        { "title": "Логика генерации ландшафта и биомов", "status": "progress", "progress": 50 },
+        { "title": "Логика генерации ландшафта и биомов", "status": "progress", "progress": 75 },
         { "title": "Структура мира", "status": "progress", "progress": 90 },
-        { "title": "Генерация структур в мире", "status": "todo" }
+        { "title": "Генерация структур в мире", "status": "progress", "progress": 10 }
       ]
     },
     { "version": "v0.2",
 	  "name": "Hyper Mega Alpha", 
 	  "milestones": [
 		{ "title": "Базовый транспорт с рабочей физикой", "status": "todo" },
-		{ "title": "Базовый NPC с рабочей логигов движения", "status": "todo" },
+		{ "title": "Базовый NPC с рабочей логикой движения", "status": "todo" },
 		{ "title": "Генеративный конструктор зданий", "status": "todo" }
 	  ] 
 	},
